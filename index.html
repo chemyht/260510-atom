@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>물질의 구성 - 원자와 이온</title>
+  <!-- 글꼴: Pretendard (불러오지 못하면 기기 기본 한글 글꼴로 표시) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
 <body>
@@ -13,18 +15,33 @@
         <h1>물질의 구성 - 원자와 이온</h1>
         <p>그림과 글로 원자와 이온 개념을 표현해 보기</p>
       </div>
-      <span class="badge" id="headerBadge">준비 중</span>
     </header>
 
     <div class="card">
       <!-- 시작 화면: 안내 + 기본정보 -->
       <section class="screen active" id="screenStart" aria-label="시작 화면">
-        <h2 class="screenTitle">시작하기</h2>
+        <h2 class="screenTitle">연구 참여 안내</h2>
+        <div class="studyInfo">
+          <p class="studyTitle" id="studyTitle"></p>
+          <p id="studyPurpose"></p>
+          <dl class="studyMeta">
+            <div><dt>소요 시간</dt><dd id="studyDuration"></dd></div>
+            <div><dt>연구책임자</dt><dd id="studyPi"></dd></div>
+          </dl>
+          <p class="irbNo" id="studyIrb"></p>
+        </div>
+
         <ul class="notice">
+          <li>참여는 자유이며, 언제든 쉬거나 그만둘 수 있습니다. 그만두어도 수업·성적에 불이익이 없습니다.</li>
           <li>이름·학교명은 연구 참여 동의를 확인하는 데에만 쓰고, 분석 자료에서는 지웁니다.</li>
           <li>한 화면에 한 문항씩 나옵니다. <b>다음으로 넘어가면 앞 문항은 다시 고칠 수 없습니다.</b></li>
           <li>모든 문항에 응답해야 다음으로 넘어갈 수 있습니다.</li>
         </ul>
+
+        <label class="consent">
+          <input type="checkbox" id="consentCheck" />
+          <span>위 안내를 읽었고, 이 연구에 참여하는 것에 동의합니다.</span>
+        </label>
 
         <div id="basicFields" class="fieldList"></div>
         <p class="error" id="startError" hidden></p>
@@ -106,6 +123,7 @@
         <div class="actions" id="retryBox" hidden>
           <button class="btn" id="btnRetry" type="button">다시 제출</button>
         </div>
+        <p class="hint" id="doneContact"></p>
         <div class="previewGrid" id="previewGrid"></div>
       </section>
     </div>

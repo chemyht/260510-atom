@@ -23,7 +23,8 @@ const state = {
 // ===== 2. 화면 요소 =====
 const $ = (id) => document.getElementById(id);
 const el = {
-  headerBadge: $('headerBadge'),
+  consentCheck: $('consentCheck'),
+  doneContact: $('doneContact'),
   screens: { start: $('screenStart'), task: $('screenTask'), done: $('screenDone') },
   basicFields: $('basicFields'),
   startError: $('startError'),
@@ -446,7 +447,7 @@ function renderStart() {
 }
 
 function validateStart() {
-  const ok = state.basic.every((it) => state.answers[it.id]?.choice);
+  const ok = el.consentCheck.checked && state.basic.every((it) => state.answers[it.id]?.choice);
   el.btnStart.disabled = !ok;
   if (ok) showError(el.startError, '');
   return ok;
@@ -454,14 +455,16 @@ function validateStart() {
 
 el.btnStart.addEventListener('click', () => {
   if (!validateStart()) {
-    showError(el.startError, '모든 항목을 선택해 주세요.');
+    showError(el.startError, '참여 동의에 표시하고, 모든 항목을 입력해 주세요.');
     return;
   }
+  state.consent = el.consentCheck.checked;
   state.responseId = makeResponseId();
   state.startedAt = new Date().toISOString();
   state.index = 0;
   // 시작 후에는 기본정보도 고칠 수 없게 잠금
   el.basicFields.querySelectorAll('button, input, select').forEach((x) => (x.disabled = true));
+  el.consentCheck.disabled = true;
   renderTask();
 });
 
@@ -488,7 +491,6 @@ async function renderTask() {
   const ans = (state.answers[item.id] = { choice: '', text: '', symbols: [], image: '' });
 
   showScreen('task');
-  el.headerBadge.textContent = `응답 코드 ${state.responseId}`;
   el.chipLabel.textContent = item.label;
   el.chipProgress.textContent = `${state.index + 1} / ${state.flow.length}`;
   el.instructionText.textContent = item.prompt;
@@ -598,6 +600,7 @@ function buildPayload() {
   const p = {
     app_version: 'v2',
     response_id: state.responseId,
+    consent: state.consent ? '동의' : '',
     started_at: state.startedAt,
     submitted_at: new Date().toISOString(),
   };
@@ -651,13 +654,14 @@ el.btnRetry.addEventListener('click', submit);
 // ===== 10. 완료 화면 =====
 function renderDone(ok) {
   showScreen('done');
-  el.headerBadge.textContent = ok ? '제출 완료' : '제출 실패';
   el.doneTitle.textContent = ok ? '제출 완료' : '제출이 잘 안 됐어요';
   el.doneSub.textContent = ok
     ? '수고했어요. 응답이 선생님께 전달되었어요.'
     : '인터넷 연결을 확인하고 [다시 제출]을 눌러 주세요. 그래도 안 되면 이 화면을 선생님께 보여 주세요.';
   el.retryBox.hidden = ok;
   el.doneCode.textContent = state.responseId;
+  const S = CFG.STUDY;
+  el.doneContact.textContent = `연구에 대해 궁금한 점은 연구책임자 ${S.PI_NAME}(${S.PI_EMAIL})에게 문의해 주세요.`;
   el.previewGrid.innerHTML = state.flow
     .filter((it) => it.section === 'main')
     .map(previewHtml)
@@ -704,14 +708,25 @@ async function init() {
       el.startError,
       '문항을 불러오지 못했어요. (파일을 더블클릭해 열었다면 로컬 서버로 열어 주세요)'
     );
-    el.headerBadge.textContent = '오류';
     return;
   }
   state.basic = state.items.filter((it) => it.section === 'basic');
   state.flow = state.items.filter((it) => it.section === 'pre' || it.section === 'main');
   // 다음 문항 그림을 미리 받아 두어 화면 전환을 빠르게
   state.items.forEach((it) => [it.image, it.frame].filter(Boolean).forEach((f) => loadImage(imagePath(f)).catch(() => {})));
-  el.headerBadge.textContent = '준비됨';
   renderStart();
 }
+
+// 연구 안내 문구 채우기 (js/config.js 의 STUDY)
+function renderStudyInfo() {
+  const S = CFG.STUDY;
+  $('studyTitle').textContent = S.TITLE;
+  $('studyPurpose').textContent = S.PURPOSE;
+  $('studyDuration').textContent = S.DURATION;
+  $('studyPi').textContent = `${S.PI_NAME} (${S.PI_AFFILIATION}) · ${S.PI_EMAIL}`;
+  $('studyIrb').textContent = S.IRB_NO;
+}
+
+el.consentCheck.addEventListener('change', validateStart);
+renderStudyInfo();
 init();

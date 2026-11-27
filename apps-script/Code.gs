@@ -28,6 +28,7 @@ const IMAGE_ITEMS = [
 const COLUMNS = [
   ['저장시각', '__received_at'],
   ['응답코드', 'response_id'],
+  ['참여동의', 'consent'],
   ['시작시각', 'started_at'],
   ['제출시각', 'submitted_at'],
   ['앱버전', 'app_version'],

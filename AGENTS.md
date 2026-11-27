@@ -63,6 +63,10 @@
 | 4-나 | 그림 + 서술 | `q4a.png` | `q4b_answer.png` | `q4b_ion_migration_micro` |
 
 ### 정해진 동작
+- 시작 화면에 연구 안내(제목·목적·소요 시간·연구책임자·IRB 승인번호)와 참여 동의 체크칸. 동의해야 시작 가능 (IRB 설명문 3-2) '웹 앱에서 참여 의사 재확인')
+  - 안내 문구는 `js/config.js`의 `STUDY`에서만 고친다. IRB 설명문과 같게 유지 (변경 승인 시 `IRB_NO` 수정)
+- 글꼴: Pretendard (jsDelivr). 못 불러오면 기기 기본 한글 글꼴
+- 화면 오른쪽 위 상태 표시(배지)는 쓰지 않음
 - 응답 코드 자동 부여: `YYMMDD-XXXX` (날짜 + 영문·숫자 4자리)
 - 모든 문항 필수 응답. 빠진 칸이 있으면 다음으로 넘어가지 않음
 - 다음 문항으로 넘어가면 앞 응답은 고칠 수 없음 (뒤로 가기 버튼 없음). 시작 화면에서 한 번 안내하고, 넘어갈 때마다 묻지 않음. 제출할 때만 한 번 확인
@@ -74,7 +78,7 @@
 - 2-나·3-나 첨자 안내 문구는 넣지 않음 (정답 단서 방지)
 
 ### 전송 데이터 (Apps Script로 보내는 키)
-- 공통: `app_version`, `response_id`, `started_at`, `submitted_at`
+- 공통: `app_version`, `response_id`, `consent`, `started_at`, `submitted_at`
 - 기본정보·사전 질문: `key` 그대로 (예: `school_level`, `prior_learning`)
 - 본 문항: `key` 뒤에 접미사
   - `_text` 설명 글, `_image` 그림(PNG dataURL)

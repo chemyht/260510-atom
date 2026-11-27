@@ -7,7 +7,7 @@
   --brand:#2563eb;
   --brand2:#1d4ed8;
   --danger:#dc2626;
-  --shadow: 0 10px 30px rgba(17,24,39,.08);
+  --shadow: 0 1px 3px rgba(17,24,39,.06);
   --radius: 18px;
 }
 *{box-sizing:border-box}
@@ -15,10 +15,7 @@ body{
   margin:0;
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Arial, "Helvetica Neue", sans-serif;
   color:var(--text);
-  background:
-    radial-gradient(1200px 700px at 15% 0%, rgba(37,99,235,.10), transparent 55%),
-    radial-gradient(900px 600px at 85% 10%, rgba(220,38,38,.06), transparent 55%),
-    var(--bg);
+  background: var(--bg);
   min-height:100vh;
 }
 .wrap{
@@ -90,7 +87,7 @@ label{
   color: var(--muted);
   margin-bottom: 6px;
 }
-input[type="text"]{
+input[type="text"], select{
   width: 100%;
   padding: 12px 12px;
   border: 1px solid var(--line);
@@ -99,7 +96,7 @@ input[type="text"]{
   font-size: 15px;
   background: #fff;
 }
-input[type="text"]:focus{
+input[type="text"]:focus, select:focus{
   border-color: rgba(37,99,235,.45);
   box-shadow: 0 0 0 4px rgba(37,99,235,.12);
 }
@@ -149,7 +146,6 @@ input[type="text"]:focus{
   gap: 12px;
   padding: 14px 16px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(37,99,235,.06), transparent);
 }
 .topbar .left{
   display:flex;
@@ -237,7 +233,7 @@ input[type="text"]:focus{
 .canvasStage{
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   background:#fff;
 }
 .canvasStage canvas{
@@ -409,3 +405,48 @@ textarea:focus{
   .previewGrid{grid-template-columns: 1fr}
   .previewItem .body{grid-template-columns: 1.15fr .85fr}
 }
+
+
+/* ===== v2 추가 ===== */
+.screenTitle{margin:0 0 10px; font-size:18px}
+.notice{margin:0 0 18px; padding-left:18px; color:var(--muted); font-size:14px; line-height:1.7}
+.fieldList{display:flex; flex-direction:column; gap:16px}
+.fieldLabel{font-size:14px; font-weight:700; color:var(--text); margin-bottom:8px}
+.optGroup{display:flex; flex-wrap:wrap; gap:8px}
+.optBtn{
+  appearance:none; border:1px solid var(--line); background:#fff; color:var(--text);
+  padding:11px 14px; border-radius:12px; font-size:15px; cursor:pointer; min-width:84px;
+}
+.optBtn.active{border-color:var(--brand); background:rgba(37,99,235,.08); color:var(--brand2); font-weight:700}
+.optBtn:disabled{cursor:default}
+.actions{display:flex; justify-content:flex-end; gap:10px; margin-top:16px}
+.error{color:var(--danger); font-size:13px; margin:12px 0 0}
+.topbar{flex-direction:column; align-items:stretch}
+.block{margin-top:14px}
+.stimulus{margin:0 0 14px; border:1px solid var(--line); border-radius:16px; overflow:hidden; background:#fff}
+.stimulus img{display:block; width:100%; height:auto; max-height:46vh; object-fit:contain}
+.symbolRow{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.symbolRow input{font-size:18px}
+.toolBtn.danger{color:var(--danger)}
+.codeLine{font-size:15px; margin:6px 0 14px}
+.previewItem .body{grid-template-columns:1fr}
+@media (min-width: 860px){ .previewItem .body{grid-template-columns:1.15fr .85fr} }
+
+/* hidden 속성이 다른 display 규칙에 덮이지 않게 */
+[hidden]{display:none !important}
+
+/* 기본정보 입력칸 */
+.fieldList input[type="text"]{max-width:360px}
+.fieldList select{max-width:160px; font-size:15px; color:var(--text)}
+.fieldLabel{display:block}
+input:disabled, select:disabled{background:#f3f4f6; color:var(--muted)}
+
+/* 그림 도구 */
+.toolbar{justify-content:flex-start; gap:12px}
+.toolBtn{min-height:40px}
+.toolBtn:disabled{opacity:.4; cursor:default}
+.colorBtn, .sizeBtn{width:42px; padding:0; display:inline-flex; align-items:center; justify-content:center}
+.colorBtn .colorDot{width:20px; height:20px; margin:0}
+.sizeDot{display:inline-block; border-radius:999px; background:var(--text)}
+.stampIcon{display:inline-block; width:12px; height:12px; border-radius:999px; background:#dc2626; border:1px solid rgba(0,0,0,.35); margin-right:6px; vertical-align:-1px}
+#drawCanvas{cursor:crosshair}
